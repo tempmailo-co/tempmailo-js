@@ -1,0 +1,50 @@
+{
+  "name": "tempmailo-client",
+  "version": "0.1.0",
+  "description": "Temporary email addresses for tests and apps: a small client for the TempMailo API v2 (tempmailo.co).",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "typecheck": "tsc -p test/tsconfig.json"
+  },
+  "keywords": [
+    "temp mail",
+    "temporary email",
+    "disposable email",
+    "email testing",
+    "e2e",
+    "webhooks",
+    "standard webhooks",
+    "tempmailo"
+  ],
+  "homepage": "https://tempmailo.co/api/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tempmailo-co/tempmailo-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tempmailo-co/tempmailo-js/issues"
+  },
+  "author": "WOWLINK LTD",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^7.0.2"
+  }
+}

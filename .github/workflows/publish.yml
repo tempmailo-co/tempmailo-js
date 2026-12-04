@@ -1,0 +1,35 @@
+# Publishes to npm when a GitHub release is published.
+# npm trusted publishing (OIDC) is the normal way: on npmjs.com, in the package settings, add
+# tempmailo-co / tempmailo-js / publish.yml / environment "npm" as a trusted publisher.
+# npm can add a trusted publisher only to a package that exists, so the very first publish
+# uses a short-lived token in the repository secret NPM_TOKEN. npm tries OIDC first and falls
+# back to the token. After the first publish: add the trusted publisher, then delete the token
+# on npmjs.com and the NPM_TOKEN secret here.
+name: Publish
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm install -g npm@latest
+      - run: npm ci
+      - run: npm test
+      - run: npm publish --access public --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
