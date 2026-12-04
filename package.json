@@ -1,6 +1,6 @@
 {
   "name": "tempmailo-client",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Temporary email addresses for tests and apps: a small client for the TempMailo API v2 (tempmailo.co).",
   "type": "module",
   "exports": {
